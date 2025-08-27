@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sterilisation Guidelines Learning Activity</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+  .guideline-content {
+    display: none;
+    transition: all 0.3s ease-in-out;
+  }
+  .guideline h3 {
+    display: flex;
+    align-items: center;
+  }
+  .guideline h3 .arrow {
+    transition: transform 0.3s ease-in-out;
+    margin-right: 12px;
+  }
+  .guideline.open .arrow {
+    transform: rotate(90deg);
+  }
+</style>
+</head>
+<body class="bg-[#F2F2F2] text-gray-800">
+
+<div class="max-w-3xl mx-auto p-4 md:p-6">
+  <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-200">
+    <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-3">Storing & Archiving Documentation: Following the Guidelines 📂</h2>
+    <p class="text-sm text-gray-600 mb-6">Click on each guideline to see its specific requirements for how sterilisation records must be created, stored, and archived.</p>
+
+    <!-- ADA Guideline -->
+    <div id="guideline-ada" class="guideline bg-white rounded-lg mb-3">
+      <h3 onclick="toggleContent('ada')" class="cursor-pointer text-base font-semibold text-[#532A8C] p-3 rounded-lg hover:bg-[#C3ACE8]/30 transition-colors duration-200">
+        <span class="arrow">►</span> Australian Dental Association (ADA) Guidelines
+      </h3>
+      <div id="content-ada" class="guideline-content text-sm px-4 pb-3 border-t border-gray-200">
+        <p class="mt-3 text-gray-700">The ADA requires that dental practices have a robust system for managing infection control documentation. The focus is on ensuring records are not only created but are also accessible and maintained over time.</p>
+        <h4 class="font-semibold text-gray-800 mt-3 mb-2">Documentation Storage & Archiving Requirements:</h4>
+        <ul class="list-disc list-inside space-y-1 text-gray-700">
+          <li><strong>Accessible Manuals:</strong> The practice's infection control manual, which outlines all documentation procedures, must be readily available to all staff.</li>
+          <li><strong>Documented Training:</strong> Records of staff training on documentation and sterilisation procedures must be securely stored and kept up-to-date.</li>
+          <li><strong>Meticulous Record Keeping:</strong> Practices must maintain and archive detailed records of steriliser cycles (e.g., printouts, digital logs), maintenance schedules, and validation tests to provide a complete audit trail, as specified in AS 5369:2023.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DBA Guideline -->
+    <div id="guideline-dba" class="guideline bg-white rounded-lg mb-3">
+      <h3 onclick="toggleContent('dba')" class="cursor-pointer text-base font-semibold text-[#9D8ABB] p-3 rounded-lg hover:bg-[#9D8ABB]/20 transition-colors duration-200">
+        <span class="arrow">►</span> Dental Board of Australia (DBA) Code of Conduct
+      </h3>
+      <div id="content-dba" class="guideline-content text-sm px-4 pb-3 border-t border-gray-200">
+        <p class="mt-3 text-gray-700">The DBA's Code of Conduct holds practitioners professionally accountable for their infection control standards. This means practitioners are directly responsible for ensuring their practice adheres to the national standards for documentation.</p>
+        <h4 class="font-semibold text-gray-800 mt-3 mb-2">Documentation Storage & Archiving Requirements:</h4>
+        <ul class="list-disc list-inside space-y-1 text-gray-700">
+          <li><strong>Mandated Compliance:</strong> The code mandates that practitioners comply with the detailed record-keeping, storage, and archiving requirements set out in AS 5369:2023.</li>
+          <li><strong>Professional Responsibility:</strong> It is the practitioner's responsibility to ensure that all required documentation is correctly completed, securely stored for the required period, and can be produced upon request for an audit.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- AS/NZS Guideline -->
+    <div id="guideline-as-nzs" class="guideline bg-white rounded-lg">
+      <h3 onclick="toggleContent('as-nzs')" class="cursor-pointer text-base font-semibold text-[#7ABF49] p-3 rounded-lg hover:bg-[#96BF78]/30 transition-colors duration-200">
+        <span class="arrow">►</span> AS 5369:2023 (Australian Standard)
+      </h3>
+      <div id="content-as-nzs" class="guideline-content text-sm px-4 pb-3 border-t border-gray-200">
+        <p class="mt-3 text-gray-700">This standard is the definitive technical guide, detailing exactly <strong>what</strong> information needs to be recorded and outlining the principles for how it should be stored and archived.</p>
+        <h4 class="font-semibold text-gray-800 mt-3 mb-2">Documentation Storage & Archiving Requirements:</h4>
+        <ul class="list-disc list-inside space-y-1 text-gray-700">
+          <li><strong>Traceability Records:</strong> Mandates a robust system for batch control identification and linking of RMDs to a specific patient. These records are critical and must be stored securely.</li>
+          <li><strong>Cycle and Load Records:</strong> Requires detailed documentation for every sterilisation cycle, including physical parameters, test results, and operator identification. These must be archived according to organisational policy.</li>
+          <li><strong>Fault and Maintenance Logs:</strong> All equipment malfunctions, maintenance activities, and performance qualifications must be documented and the records stored for the life of the equipment.</li>
+          <li><strong>Archiving Procedures:</strong> While not specifying a universal timeframe, the standard requires organisations to have a clear policy for the retention and archiving of all sterilisation records, ensuring they are legible and retrievable for quality assurance and legal purposes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleContent(id) {
+  const content = document.getElementById('content-' + id);
+  const guideline = document.getElementById('guideline-' + id);
+  
+  if (content.style.display === "none" || content.style.display === "") {
+    content.style.display = "block";
+    guideline.classList.add('open', 'shadow-sm', 'border', 'border-gray-200');
+  } else {
+    content.style.display = "none";
+    guideline.classList.remove('open', 'shadow-sm', 'border', 'border-gray-200');
+  }
+}
+</script>
+
+</body>
+</html>
